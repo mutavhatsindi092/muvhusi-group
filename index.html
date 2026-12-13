@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home | Muvhusi Group (Pty) Ltd</title>
+<meta name="description" content="Muvhusi Group (Pty) Ltd – NHBRC-authorised building contractor. Building, tiling, plumbing, plastering, paving, painting, welding and carpentry.">
+<link rel="icon" href="images/WhatsApp%20Image%202026-12-11%20at%2017.13.16.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="bar"><a href="index.html" aria-label="Muvhusi Group home"><img src="images/WhatsApp%20Image%202026-12-11%20at%2017.13.16.jpeg" alt="Muvhusi Group (Pty) Ltd logo"></a><nav aria-label="Main"><a href="index.html" class=on aria-current=page>Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav></div></header>
+<div class="hero"><div class="wrap"><h1>Building quality. Creating value.</h1><p>Muvhusi Group is an NHBRC-authorised contractor delivering homes and building work with an experienced team, on time.</p><a class="btn" href="contact.html">Get a quote</a><a class="btn ghost" href="projects.html">See our work</a></div></div>
+<section><div class="wrap"><h2>What we do</h2><p class="lead">From the first foundation to the final coat of paint, one team handles the full build.</p><div class="grid"><div class="svc"><h3>Building</h3><p>Quality construction you can trust.</p></div><div class="svc"><h3>Tiling</h3><p>Precision tiles for perfect spaces.</p></div><div class="svc"><h3>Plumbing</h3><p>Reliable plumbing solutions.</p></div><div class="svc"><h3>Plastering</h3><p>Smooth finishes. Solid results.</p></div><div class="svc"><h3>Paving</h3><p>Durable paving. Built to last.</p></div><div class="svc"><h3>Painting</h3><p>Professional painting that transforms.</p></div><div class="svc"><h3>Welding</h3><p>Strong welds. Lasting strength.</p></div><div class="svc"><h3>Carpentry</h3><p>Custom woodwork. Built with care.</p></div><div class="svc"><h3>Construction Materials</h3><p>We supply all construction materials.</p></div></div></div></section>
+<section class="alt"><div class="wrap split"><div class="why-slideshow" data-slideshow role="region" aria-label="Project photos">
+<img class="why-slide active" src="images/paving-1.jpg" alt="Interlocking pavers laid around a building" aria-hidden="false">
+<img class="why-slide" src="images/site-setout.jpg" alt="Foundation lines marked out before excavation" aria-hidden="true">
+<img class="why-slide" src="images/foundations.jpg" alt="Block foundation walls ready for backfill" aria-hidden="true">
+<img class="why-slide" src="images/roof-slab.jpg" alt="Timber formwork prepared for a roof slab" aria-hidden="true">
+<img class="why-slide" src="images/paving-2.jpg" alt="Paved driveway beside a garden" aria-hidden="true">
+<div class="slideshow-controls"><button class="slide-control" type="button" data-previous aria-label="Previous photo">&#8592;</button><span data-slide-count aria-hidden="true">1 / 5</span><button class="slide-control" type="button" data-next aria-label="Next photo">&#8594;</button></div>
+</div><div><h2>Why clients choose us</h2><p class="lead">Quality workmanship, an experienced team, on-time delivery and customer satisfaction guide every site we run.</p><a class="btn" href="about.html">About Muvhusi Group</a></div></div></section><section class="cta"><div class="wrap"><h2>Ready to build with us?</h2><p>Call or email for a quote on your next project.</p><a class="btn" href="contact.html">Request a quote</a></div></section>
+<footer><div class="wrap"><div><b>Muvhusi Group (Pty) Ltd</b><br>Building Quality. Creating Value.<br>Authorised by NHBRC</div><div>063 985 5422<br><a href="mailto:muvhusieric@gmail.com">muvhusieric@gmail.com</a></div><div>Building today. Improving tomorrow.<br>© 2026 Muvhusi Group (Pty) Ltd</div></div></footer>
+<script>
+const slideshow=document.querySelector("[data-slideshow]");
+if(slideshow){
+const slides=Array.from(slideshow.querySelectorAll(".why-slide"));
+const slideCount=slideshow.querySelector("[data-slide-count]");
+let activeSlide=0;
+const showSlide=(index)=>{
+activeSlide=(index+slides.length)%slides.length;
+slides.forEach((slide,slideIndex)=>{
+const isActive=slideIndex===activeSlide;
+slide.classList.toggle("active",isActive);
+slide.setAttribute("aria-hidden",String(!isActive));
+});
+slideCount.textContent=`${activeSlide+1} / ${slides.length}`;
+};
+slideshow.querySelector("[data-previous]").addEventListener("click",()=>showSlide(activeSlide-1));
+slideshow.querySelector("[data-next]").addEventListener("click",()=>showSlide(activeSlide+1));
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+window.setInterval(()=>{
+if(!document.hidden&&!slideshow.matches(":hover")&&!slideshow.contains(document.activeElement))showSlide(activeSlide+1);
+},5000);
+}
+}
+</script></body></html>
